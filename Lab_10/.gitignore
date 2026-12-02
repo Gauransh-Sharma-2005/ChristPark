@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.streamlit/secrets.toml
+.lab10-qa/
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+~$*.docx
