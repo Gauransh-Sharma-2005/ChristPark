@@ -1,6 +1,5 @@
--- Run on a fresh MySQL 8 server to reproduce Lab 9's post-exercise data.
-CREATE DATABASE IF NOT EXISTS christpark_p9_2647223;
-USE christpark_p9_2647223;
+-- Select your MySQL database before running this script.
+-- It initializes the Lab 9 table and sample data in the selected database.
 
 CREATE TABLE IF NOT EXISTS parking_records (
     record_id INTEGER PRIMARY KEY,

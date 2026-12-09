@@ -12,7 +12,6 @@ from db import (
     DATABASE_ERRORS,
     INTEGRITY_ERRORS,
     MAX_INTEGER,
-    MYSQL_DATABASE,
     ConfigurationError,
     ParkingRecord,
     create_record,
@@ -48,11 +47,18 @@ def database_message(backend, error):
     if isinstance(error, ConfigurationError):
         return str(error)
     if backend == "MySQL":
-        if getattr(error, "errno", None) == 1045:
-            return "MySQL rejected the login. Check the Lab 9 credentials in your local .env."
-        if getattr(error, "errno", None) in (1049, 1146):
-            return f"The MySQL database {MYSQL_DATABASE} or parking_records table is missing. See the README."
-        return "The MySQL operation failed. Check the server connection and table permissions."
+        code = getattr(error, "errno", None)
+        if code == 1045:
+            return "MySQL rejected the login. Check the username and password in the app's connection settings."
+        if code in (1049, 1146):
+            return "The configured MySQL database or parking_records table is missing. See the MySQL setup in the README."
+        if code in (1044, 1142):
+            return "The MySQL user lacks access to the database or permission for this operation."
+        if code in (2002, 2003, 2005):
+            return "MySQL could not be reached. Verify that the configured host and port are reachable from Streamlit."
+        if code in (2026, 3159):
+            return "MySQL TLS failed. Check the server hostname and the provider's CA certificate in Streamlit Secrets."
+        return f"The MySQL operation failed (error {code}). Check the connection settings and server logs."
     if isinstance(error, sqlite3.OperationalError):
         return "The SQLite operation failed. Check the database file, its table, and write permissions."
     return "The SQLite operation failed. Verify the database file and try again."
